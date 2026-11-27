@@ -7,7 +7,7 @@ PAGE = 'vbuzludzha.html'; FPS = 30
 argv = sys.argv[sys.argv.index('--') + 1:]; OUT = argv[1]; os.makedirs(OUT, exist_ok=True)
 FRAMES = [int(x) for x in argv[2].split(',')] if ',' in argv[2] else list(range(int(argv[2]), int(argv[3]) + 1))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); WEB = os.path.join(ROOT, 'motor', 'web')
-SS = float(os.environ.get('SUPERMUESTREO', '1'))   # 2 = se dibuja a 2160x3840 y se reduce a 1080x1920
+SS = float(os.environ.get('SUPERMUESTREO', '2'))   # 2 = se dibuja a 2160x3840 y se reduce a 1080x1920
 def reduce_(path):
     if SS <= 1: return
     from PIL import Image

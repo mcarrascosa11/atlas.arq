@@ -1,6 +1,7 @@
 // 025 · Buzludzha (Gueorgui Stoilov, 1974–1981), Bulgaria. Volumetría ESQUEMÁTICA: platillo de unos 60 m, torre de 70 m con dos estrellas de ~12 m,
-// cima rebajada 9 m (de 1.441 a 1.432 m). Montaña en esquema.
-import { THREE, W, H, PAPER, viewToWorld, fillMat, lineMat, segs, geomFrom, makeInkPass, prism } from './lib.js';
+// cima rebajada 9 m (de 1.441 a 1.432 m). Montaña en esquema. Sin caras coincidentes ni volúmenes que se pisen (evita el parpadeo).
+import { THREE, W, H, PAPER, viewToWorld, fillMat, lineMat, segs, geomFrom, prism } from './lib.js';
+import { makeInkPass } from './ink2.js';
 const $ = (id) => document.getElementById(id);
 const INK = '#1A1B20', RED = '#E2401C', PINK = '#F0B8A4', D2R = Math.PI / 180;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, u) => a + (b - a) * u;
@@ -25,18 +26,16 @@ export async function init() {
   // montaña: meseta en la cima (y = 0) y laderas hacia abajo
   { const A = mk(); torno(A, [[520, -190], [380, -140], [240, -80], [120, -26], [70, -6], [52, 0], [0, 0]], 96, [0, 0, 0], 3); grp('monte').add(mesh(A, groundM));
     const L = []; for (const [r, y] of [[120, -26], [240, -80], [380, -140]]) for (let i = 0; i < 96; i++) { const a0 = i / 96 * 2 * Math.PI, a1 = (i + 1) / 96 * 2 * Math.PI; L.push(Math.cos(a0) * r, y + 0.3, Math.sin(a0) * r, Math.cos(a1) * r, y + 0.3, Math.sin(a1) * r); } addL(G.monte, L, lineMat('#C9C1B0', 1.4), 1); }
-  // la cima antes de la obra: 9 m más alta (para el remate)
-  { const A = mk(); torno(A, [[70, -6], [52, 0], [30, 7], [0, 9]], 72, [0, 0, 0], 3); grp('cima').add(mesh(A, fillMat(RED, { hatch: 0, side: 0.9, shade: 0.85, roof: '#E86A4C', windows: 0 }))); }
   // platillo: tambor, vuelo inferior, borde y cúpula
   const base = [[0, 0], [18, 0], [18, 6], [30, 12], [30, 15]];
   { const A = mk(); torno(A, [...base, [24, 19], [16, 22], [8, 23.5], [0, 24]]); grp('platillo').add(mesh(A, whiteM)); }
   { const A = mk(); torno(A, base); grp('platilloBase').add(mesh(A, whiteM)); const B = mk(); torno(B, [[30, 15], [24, 19], [16, 22], [8, 23.5], [0, 24]]); grp('cobre').add(mesh(B, copperM)); }
   { const A = mk(); torno(A, [...base, [24, 19], [16, 22], [11, 23]]); grp('ruina').add(mesh(A, whiteM)); }
   { const A = mk(); torno(A, [[27, 14.4], [20, 14.4]], 72, [0, 0, 0], 1); grp('mosaico').add(mesh(A, pinkFlat)); const L = []; for (const r of [20, 27]) for (let i = 0; i < 72; i++) { const a0 = i / 72 * 2 * Math.PI, a1 = (i + 1) / 72 * 2 * Math.PI; L.push(Math.cos(a0) * r, 14.6, Math.sin(a0) * r, Math.cos(a1) * r, 14.6, Math.sin(a1) * r); } addL(G.mosaico, L, lineMat(RED, 3), 4); }
-  // torre de 70 m con dos estrellas de ~12 m y pasarela al platillo
+  // torre de 70 m con dos estrellas de ~12 m y pasarela al platillo (la pasarela entra en la torre: sin caras coincidentes)
   const TX = 52, TZ = 0;
-  { const A = mk(), E = []; prism([[TX - 2.5, TZ - 5], [TX + 2.5, TZ - 5], [TX + 2.5, TZ + 5], [TX - 2.5, TZ + 5]], 0, 70, 2.2, A.P, A.B, A.T, E, {}); prism([[30, -2], [TX - 2.5, -2], [TX - 2.5, 2], [30, 2]], 0, 4, 2.2, A.P, A.B, A.T, E, {}); grp('torre').add(mesh(A, whiteM)); }
-  { const A = mk(); for (const sx of [-1, 1]) { const x = TX + sx * 2.7, cy = 60, R = 6, r = 2.4, pts = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; pts.push([x, cy + Math.sin(a) * rr, TZ + Math.cos(a) * rr]); }
+  { const A = mk(), E = []; prism([[TX - 2.5, TZ - 5], [TX + 2.5, TZ - 5], [TX + 2.5, TZ + 5], [TX - 2.5, TZ + 5]], 0, 70, 2.2, A.P, A.B, A.T, E, {}); prism([[30, -2], [TX - 1.5, -2], [TX - 1.5, 2], [30, 2]], 0, 4, 2.2, A.P, A.B, A.T, E, {}); grp('torre').add(mesh(A, whiteM)); }
+  { const A = mk(); for (const sx of [-1, 1]) { const x = TX + sx * 3.1, cy = 60, R = 6, r = 2.4, pts = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; pts.push([x, cy + Math.sin(a) * rr, TZ + Math.cos(a) * rr]); }
       for (let i = 0; i < 10; i++) tri(A, [x, cy, TZ], pts[i], pts[(i + 1) % 10], [sx, 0, 0]); } grp('estrellas').add(mesh(A, fillMat(RED, { hatch: 0, side: 1, shade: 1, roof: RED, windows: 0, double: true }))); }
   const ink = makeInkPass(renderer, W, H);
   const proj = (p) => { const v = new THREE.Vector3(p[0], p[1], p[2]).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
@@ -62,7 +61,7 @@ export async function init() {
     [22.5, 27, (u) => { const k = ss(u); show('monte', 'platilloBase', 'torre', 'estrellas', ...(u < 0.5 ? ['cobre'] : ['ruina'])); cam(C, lerp(100, 130, k), lerp(26, 30, k), 64, 140); text(540, 1580, 'COBRE · MÁRMOL · METAL', 'labr', 'middle', ss((u - 0.3) / 0.2)); }],
     [27, 31.5, (u) => { show('monte', 'ruina', 'torre', 'estrellas', 'mosaico'); const k = ss(u); cam([0, 18, 0], lerp(130, 150, k), lerp(52, 60, k), lerp(50, 42, k), 140); anillo(11, 23, RED, 5, '', ss((u - 0.1) / 0.2)); text(540, 1580, 'SE PIERDE UNA QUINTA PARTE DE LOS MOSAICOS', 'labr', 'middle', ss((u - 0.3) / 0.2)); }],
     [31.5, 36, (u) => { show('monte', 'ruina', 'torre', 'estrellas'); const k = ss(u); cam(C, lerp(150, 175, k), lerp(24, 20, k), lerp(70, 64, k), 140); anillo(36, 1, RED, 4, '16 12', ss((u - 0.1) / 0.3), ss((u - 0.1) / 0.5)); text(540, 1580, 'BUZLUDZHA PROJECT FOUNDATION · 2015', 'labr', 'middle', ss((u - 0.2) / 0.2)); }],
-    [36, 40.5, (u) => { show('monte', 'ruina', 'torre', 'estrellas', 'cima'); const k = ss(u); G.cima.visible = u < 0.75; cam([0, 0, 0], 90, lerp(3, 10, k), lerp(70, 140, k), 100); const a = proj([0, 9, 0]), b = proj([0, 0, 0]); poly([[a[0] + 180, a[1]], [b[0] + 180, b[1]]], RED, 4, '', ss((u - 0.1) / 0.2)); text(b[0] + 200, (a[1] + b[1]) / 2 + 10, '−9 m', 'dim', 'start', ss((u - 0.15) / 0.2)); text(540, 1580, '1.441 m ANTES DE LA OBRA · 1.432 m DESPUÉS', 'labr', 'middle', ss((u - 0.3) / 0.2)); }],
+    [36, 40.5, (u) => { show('monte', 'ruina', 'torre', 'estrellas'); const k = ss(u); cam([0, 0, 0], 90, lerp(3, 10, k), lerp(70, 140, k), 100); { const P = []; for (let i = -40; i <= 40; i++) { const r = i * 1.3, y = Math.abs(r) < 52 ? 9 * (1 - (r / 52) ** 2) : 0; P.push(proj([0, y + 0.3, r])); } poly(P, RED, 5, '14 10', ss((u - 0.05) / 0.2)); } const a = proj([0, 9, 0]), b = proj([0, 0, 0]); poly([[a[0] + 180, a[1]], [b[0] + 180, b[1]]], RED, 4, '', ss((u - 0.1) / 0.2)); text(b[0] + 200, (a[1] + b[1]) / 2 + 10, '−9 m', 'dim', 'start', ss((u - 0.15) / 0.2)); text(540, 1580, '1.441 m ANTES DE LA OBRA · 1.432 m DESPUÉS', 'labr', 'middle', ss((u - 0.3) / 0.2)); }],
   ];
   const END = SC[SC.length - 1][1];
   window.renderAt = (t) => { t = clamp(t, 0, END - 1e-4); SV = ''; for (const [a, b, fn] of SC) if (t >= a && t < b) { fn((t - a) / (b - a), t); break; } svg.innerHTML = SV; ink.render(scene, camera); };
