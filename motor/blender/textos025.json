@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "025 · BUZLUDZHA, BULGARIA · 1974 – 2026", "¿Qué se hace con un monumento comunista?"],
+  [4.5, 9.0, "01 · EL MONUMENTO", "La Casa-Monumento del Partido Comunista búlgaro, de Gueorgui Stoilov. Abre en 1981."],
+  [9.0, 13.5, "02 · EL LUGAR", "En la cima de Buzludzha, donde en 1891 se fundó en secreto el partido socialdemócrata búlgaro."],
+  [13.5, 18.0, "03 · LA TORRE", "Una torre de 70 metros con dos estrellas de cristal rojo de unos 12 metros."],
+  [18.0, 22.5, "04 · DENTRO", "937 m² de mosaicos de más de 60 artistas, con los líderes del comunismo."],
+  [22.5, 27.0, "05 · 1989", "Cae el régimen y lo cierran. Lo saquean: el cobre de la cubierta, el mármol, el metal."],
+  [27.0, 31.5, "06 · LA RUINA", "La cúpula se abre y entra la nieve. Se pierde una quinta parte de los mosaicos."],
+  [31.5, 36.0, "07 · ¿Y AHORA?", "Desde 2015, una fundación trabaja para conservarlo y abrirlo como centro de interpretación."],
+  [36.0, 40.5, "08 · EL REMATE", "Para construirlo rebajaron la cima 9 metros. ¿Tú lo conservarías?"]
+ ],
+ "rojas": ["comunista?", "1981.", "1891", "70", "937", "saquean:", "quinta", "2015,", "9"],
+ "portada": {"fotograma": 60, "n": "025", "t": "¿qué se hace con un monumento comunista?", "m": ["casa-monumento de buzludzha · gueorgui stoilov", "bulgaria · 1974 – 2026", "escala L"]}
+}
