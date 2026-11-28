@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "025 · BUZLUDZHA, BULGARIA · 1974 – 2026", "What do you do with a communist monument?"],
+  [4.5, 9.0, "01 · THE MONUMENT", "The House-Monument of the Bulgarian Communist Party, by Georgi Stoilov. Opened in 1981."],
+  [9.0, 13.5, "02 · THE SITE", "On Buzludzha peak, where the Bulgarian Social Democratic Party was secretly founded in 1891."],
+  [13.5, 18.0, "03 · THE TOWER", "A 70-metre tower with two red glass stars, each about 12 metres across."],
+  [18.0, 22.5, "04 · INSIDE", "937 m² of mosaics by more than 60 artists, featuring communism's leaders."],
+  [22.5, 27.0, "05 · 1989", "Communism ends in Bulgaria and the building closes. Then it's looted: the copper roof, the marble, the metal."],
+  [27.0, 31.5, "06 · THE RUIN", "The dome opens up and snow gets in. A fifth of the mosaics are lost."],
+  [31.5, 36.0, "07 · AND NOW?", "Since 2015, a foundation has been working to preserve it and open it as a heritage centre."],
+  [36.0, 40.5, "08 · THE TWIST", "To build it, they lowered the summit by 9 metres. Would you preserve it?"]
+ ],
+ "rojas": ["communist", "1981.", "1891.", "70-metre", "937", "looted:", "fifth", "2015,", "9"],
+ "portada": {"fotograma": 60, "n": "025", "t": "what do you do with a communist monument?", "m": ["buzludzha monument · georgi stoilov", "bulgaria · 1974 – 2026", "scale L"]}
+}
