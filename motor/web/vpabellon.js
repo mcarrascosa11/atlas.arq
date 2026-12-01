@@ -55,7 +55,7 @@ export async function init() {
     [22.5, 27, (u) => { show('agua', 'cajas', 'pilares'); cam(C, 0, 89.9, lerp(70, 66, ss(u)), 140); grande(540, 1570, '14·09·2008', ss((u - 0.1) / 0.2), 110); text(540, 1630, 'CIERRA LA EXPO · CIERRA EL PABELLÓN', 'labr', 'middle', ss((u - 0.3) / 0.2)); }],
     [27, 31.5, (u) => { show(...TODO); const k = ss(u); cam([20, 8, 10], lerp(100, 130, k), lerp(7, 10, k), 40, 100); grande(540, 1570, String(Math.round(lerp(2008, 2026, ss((u - 0.05) / 0.7)))), 1, 150); text(540, 1630, 'UNIVERSIDAD · INVESTIGACIÓN · FORMACIÓN: NINGUNA', 'labr', 'middle', ss((u - 0.4) / 0.2)); }],
     [31.5, 36, (u) => { show(...TODO); const k = ss(u); cam([-22, 7, 0], lerp(250, 270, k), lerp(6, 9, k), lerp(34, 30, k), 90); text(540, 1580, 'CONSERVATORIO DE MÚSICA · PETICIÓN DE ARAGÓN, 2026', 'labr', 'middle', ss((u - 0.2) / 0.2)); }],
-    [36, 40.5, (u) => { show(...TODO, 'bruselas'); const k = ss(u); cam([lerp(40, 212, k), 6, 0], lerp(170, 200, k), lerp(14, 18, k), lerp(44, 34, k), 120); text(540, 1580, 'BRUSELAS 1958 · CORRALES Y MOLEZÚN', 'labr', 'middle', ss((u - 0.45) / 0.2)); }],
+    [36, 42.5, (u) => { show(...TODO, 'bruselas'); const k = ss(u / 0.5), h = ss((u - 0.5) / 0.5); cam([lerp(40, 212, k), 6, 0], lerp(170, 200, k) + 6 * h, lerp(14, 18, k), lerp(44, 34, k) - 2 * h, 120); text(540, 1580, 'BRUSELAS 1958 · CORRALES Y MOLEZÚN', 'labr', 'middle', ss((u - 0.35) / 0.15)); }],   // el paso a Bruselas termina a mitad y la imagen se queda casi quieta hasta el final
   ];
   const END = SC[SC.length - 1][1];
   window.renderAt = (t) => { t = clamp(t, 0, END - 1e-4); SV = ''; for (const [a, b, fn] of SC) if (t >= a && t < b) { fn((t - a) / (b - a), t); break; } svg.innerHTML = SV; ink.render(scene, camera); };
