@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "027 · SESEÑA, TOLEDO · EL QUIÑÓN", "¿Por qué alguien construyó 13.500 pisos en mitad de la nada?"],
+  [4.5, 9.0, "01 · EL POCERO", "A principios de los 2000, Francisco Hernando, «el Pocero», levanta una ciudad entera en un secarral junto a la A-4."],
+  [9.0, 13.5, "02 · LA CIUDAD", "13.508 viviendas en 280 bloques de 10 plantas: una de las mayores urbanizaciones de España."],
+  [13.5, 18.0, "03 · SIN AGUA", "En 2006 se publica que ni siquiera tenía el agua garantizada."],
+  [18.0, 22.5, "04 · 2008", "Llega la crisis y la obra se queda a medias. Durante años la llaman pueblo fantasma."],
+  [22.5, 27.0, "05 · LA BANCA", "En 2011, los bancos pueden vender 2.030 pisos que se han quedado en el residencial."],
+  [27.0, 31.5, "06 · EL FUEGO", "En 2016 arde el vertedero de neumáticos cercano y obligan a desalojar a 9.000 vecinos."],
+  [31.5, 36.0, "07 · LA VUELTA", "La falta de vivienda en Madrid la llena: Seseña ya tiene 30.907 vecinos."],
+  [36.0, 42.5, "08 · EL REMATE", "Puso su nombre en una rotonda y se fue a Guinea Ecuatorial a construir 88.000 viviendas más."]
+ ],
+ "rojas": ["13.500", "Pocero»,", "13.508", "agua", "fantasma.", "2.030", "9.000", "30.907", "88.000"],
+ "portada": {"fotograma": 100, "n": "027", "t": "13.500 pisos en mitad de la nada", "m": ["residencial francisco hernando", "el quiñón · seseña · toledo", "escala XL"]}
+}
