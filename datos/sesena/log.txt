@@ -1,0 +1,3 @@
+ok 1757478 B  datos/sesena/osm.json
+ok 634 B  datos/sesena/osm2.json
+ok 516 B  datos/sesena/nominatim.json
