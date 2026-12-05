@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "028 · CARBONERAS, ALMERÍA · EL ALGARROBICO", "¿Por qué lleva 20 años en la playa un hotel ilegal que nunca ha abierto?"],
+  [4.5, 9.0, "01 · LA LICENCIA", "En 2003, el Ayuntamiento de Carboneras le da licencia: 411 habitaciones en primera línea de playa."],
+  [9.0, 13.5, "02 · EL PARQUE", "Pero el solar está dentro del Parque Natural Cabo de Gata-Níjar."],
+  [13.5, 18.0, "03 · LA COSTA", "Y parte del edificio ocupa los 100 metros de protección que marca la Ley de Costas."],
+  [18.0, 22.5, "04 · 2006", "En 2006 un juzgado de Almería para la obra, con el hotel al 94 %."],
+  [22.5, 27.0, "05 · LOS JUICIOS", "Llegan años de sentencias. En 2016, el Supremo confirma que es suelo protegido y no urbanizable."],
+  [27.0, 31.5, "06 · 2026", "Carboneras anula la licencia y la Junta abre el proceso para derribarlo a costa de la promotora."],
+  [31.5, 36.0, "07 · SIN FECHA", "El TSJA acaba de rechazar que haya que indemnizarla. Y el derribo sigue sin fecha."],
+  [36.0, 42.5, "08 · EL REMATE", "Por la parte en la franja de costas, el Estado le ofreció 16.497 €: un euro el metro. La promotora pedía 44,5 millones."]
+ ],
+ "rojas": ["20", "2003,", "411", "Gata-Níjar.", "100", "94", "2016,", "derribarlo", "fecha.", "16.497", "44,5"],
+ "portada": {"fotograma": 100, "n": "028", "t": "20 años de hotel ilegal en la playa", "m": ["hotel el algarrobico", "carboneras · almería", "2003 – 2026"]}
+}
