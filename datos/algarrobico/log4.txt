@@ -1,0 +1,2 @@
+ok 627726 B  datos/algarrobico/orto_hotel.jpg
+ok 1148216 B  datos/algarrobico/orto_zona.jpg
