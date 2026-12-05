@@ -1,0 +1,4 @@
+ok 20682 B  datos/algarrobico/catastro_bp.gml
+ok 11777 B  datos/algarrobico/catastro_bu.gml
+ok 561016 B  datos/algarrobico/mdt05.tif
+ok 12162 B  datos/algarrobico/mdt_capabilities.xml
