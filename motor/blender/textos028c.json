@@ -1,0 +1,15 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.0, "028 · CARBONERAS, ALMERÍA · EL ALGARROBICO", "El Estado ofreció 16.497 € por la mitad de este solar. La promotora pedía 44,5 millones."],
+  [4.0, 8.0, "01 · LA LICENCIA", "Es el Algarrobico: licencia municipal en 2003 para un hotel de 411 habitaciones en la playa."],
+  [8.0, 11.0, "02 · EL PARQUE", "El solar está dentro del Parque Natural Cabo de Gata-Níjar…"],
+  [11.0, 14.5, "03 · LA COSTA", "…y la mitad, en los 100 metros de protección de la Ley de Costas."],
+  [14.5, 18.0, "04 · 2006", "En 2006 un juzgado para la obra con el hotel al 94 %. Después, años de sentencias."],
+  [18.0, 21.5, "05 · 2026", "Se anula la licencia y la Junta abre el derribo, a costa de la promotora."],
+  [21.5, 27.0, "06 · SIN FECHA", "Veinte años después sigue en pie. Y el derribo, sin fecha."]
+ ],
+ "rojas": ["16.497", "44,5", "411", "Gata-Níjar…", "mitad,", "94", "derribo,", "fecha."],
+ "portada": {"fotograma": 45, "n": "028", "t": "16.497 € por medio solar en la playa", "m": ["hotel el algarrobico", "carboneras · almería", "2003 – 2026"]}
+}

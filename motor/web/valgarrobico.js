@@ -133,6 +133,33 @@ export async function init() {
       text(540, 1500, '16.432 M² DEL SOLAR EN LA FRANJA', 'labr', 'middle', ss((u - 0.08) / 0.12)); grande(540, 1615, '16.497 €', ss((u - 0.16) / 0.12), 120); text(540, 1665, 'LO QUE OFRECIÓ EL ESTADO: 1 € EL M²', 'lab', 'middle', ss((u - 0.25) / 0.12));
       text(540, 1720, 'LA PROMOTORA PEDÍA 44,5 MILLONES', 'labr', 'middle', ss((u - 0.45) / 0.12)); }],
   ];
+  // ---- versión corta (?v=corto, 27 s): el dato más fuerte en el gancho, trámites al mínimo, rótulos por encima de los 350 px de abajo
+  const SCC = [
+    // 0 · gancho: el hotel desde el mar, con la franja de costas y su parte en rosa; las dos cifras desde el primer fotograma
+    [0, 4, (u) => { show('tierraF', 'curvas', 'mar', 'calles', 'pie', 'hotelP', 'franja'); for (const o of SL) o.inn.visible = true; const k = ss(u); cam(HC, lerp(74, 90, k), lerp(16, 20, k), lerp(235, 265, k), 30);
+      grande(540, 1330, '16.497 €', 1, 130); text(540, 1385, 'LO QUE OFRECIÓ EL ESTADO', 'lab', 'middle', 1); grande(540, 1495, '44,5 MILLONES', ss((u - 0.3) / 0.1), 96); text(540, 1545, 'LO QUE PEDÍA LA PROMOTORA', 'labr', 'middle', ss((u - 0.35) / 0.1)); }],
+    // 1 · la licencia (2003): el solar y el hotel creciendo planta a planta
+    [4, 8, (u) => { show(...LOC, 'hotel', 'solar'); const k = ss(u); grow(lerp(-5, TOP + 1, ss((u - 0.04) / 0.6))); cam([0, 30, 0], lerp(120, 136, k), lerp(32, 36, k), lerp(330, 305, k), 110);
+      text(540, 1420, 'LICENCIA MUNICIPAL · 2003', 'labr', 'middle', ss((u - 0.1) / 0.15)); text(540, 1465, '411 HABITACIONES', 'lab', 'middle', ss((u - 0.25) / 0.15)); }],
+    // 2 · el parque: plano general, el hotel dentro del Parque Natural
+    [8, 11, (u) => { show('parque', 'costaR'); const k = ss(u), z = lerp(8000, 14000, k), ppm = 960 / z; cam([-170 / ppm, 0, 330 / ppm], 0, 89.9, z, 0);
+      const h = proj([0, 0, 0]); const o = ss((u - 0.15) / 0.15); dot(h, 10, RED, 1); line2(h, [h[0] + 70, h[1] - 60], RED, 2.5, o); text(h[0] + 76, h[1] - 66, 'EL ALGARROBICO', 'labr', 'start', o);
+      for (const p of RG.places) { const q = proj([p.p[0] * 1000, 0, p.p[1] * 1000]); if (q[0] > 60 && q[0] < W - 60 && q[1] > 480 && q[1] < 1500) { dot(q, 5, INK, o); text(q[0] - 12, q[1] + 7, p.n.toUpperCase(), 'labs', 'end', o); } }
+      const c = proj([-6200, 0, 700]); text(c[0], c[1], 'PARQUE NATURAL', 'labr', 'middle', ss((u - 0.3) / 0.2)); text(c[0], c[1] + 34, 'CABO DE GATA-NÍJAR', 'labr', 'middle', ss((u - 0.3) / 0.2)); }],
+    // 3 · la costa: la mitad del solar en la franja de 100 m
+    [11, 14.5, (u) => { show('tierraF', 'curvas', 'mar', 'calles', 'pie', 'hotelP', 'franja', 'solar', 'solarFranja'); for (const o of SL) o.inn.visible = true; const k = ss(u); cam([40, 20, 0], lerp(150, 134, k), lerp(40, 46, k), lerp(370, 335, k), 120);
+      text(540, 1420, 'SERVIDUMBRE DE PROTECCIÓN · 100 M', 'labr', 'middle', ss((u - 0.1) / 0.15)); text(540, 1460, '16.432 DE SUS 32.654 M² · FRANJA APROXIMADA', 'labs', 'middle', ss((u - 0.25) / 0.15)); }],
+    // 4 · 2006: obra parada al 94 %
+    [14.5, 18, (u) => { show(...LOC, 'hotel'); grow(1e9); const k = ss(u); cam([20, 40, 10], lerp(50, 62, k), lerp(9, 12, k), lerp(150, 168, k), 60);
+      grande(540, 1400, '94 %', ss((u - 0.05) / 0.15), 170); text(540, 1465, 'FEBRERO DE 2006 · UN JUZGADO PARA LA OBRA', 'labr', 'middle', ss((u - 0.2) / 0.15)); }],
+    // 5 · 2026: licencia anulada y derribo abierto, a costa de la promotora: el hotel en fantasma rojo
+    [18, 21.5, (u) => { show(...LOC, 'hotel', 'fantasma'); const k = ss(u); const g = ss((u - 0.15) / 0.3); for (const o of SL) o.w.visible = g < 0.5; G.fantasma.visible = u > 0.1;
+      cam(HC, lerp(110, 98, k), lerp(22, 26, k), lerp(240, 258, k), 110); text(540, 1420, 'JULIO DE 2026 · LICENCIA ANULADA', 'labr', 'middle', ss((u - 0.08) / 0.15)); text(540, 1465, 'SEPTIEMBRE · LA JUNTA ABRE EL DERRIBO', 'lab', 'middle', ss((u - 0.3) / 0.15)); }],
+    // 6 · sin fecha: el hotel sigue en pie. Se mueve la primera mitad y se queda casi quieto
+    [21.5, 27, (u) => { show(...LOC, 'hotel'); grow(1e9); const k = ss(u / 0.5), h = ss((u - 0.5) / 0.5); cam(HC, lerp(80, 68, k) - 2 * h, lerp(16, 19, k), lerp(270, 240, k) + 4 * h, 120);
+      grande(540, 1420, 'SIN FECHA', ss((u - 0.12) / 0.15), 130); text(540, 1480, 'VEINTE AÑOS DESPUÉS, SIGUE EN PIE', 'labr', 'middle', ss((u - 0.3) / 0.15)); }],
+  ];
+  if (new URLSearchParams(location.search).get('v') === 'corto') SC.splice(0, SC.length, ...SCC);
   const END = SC[SC.length - 1][1];
   window.renderAt = (t) => { t = clamp(t, 0, END - 1e-4); SV = ''; for (const o of SL) { o.w.visible = true; } for (const [a, b, fn] of SC) if (t >= a && t < b) { fn((t - a) / (b - a), t); break; } svg.innerHTML = SV; ink.render(scene, camera); };
   window.READY = true;

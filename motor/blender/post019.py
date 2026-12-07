@@ -31,7 +31,7 @@ def linea(d, year):
 _d = ImageDraw.Draw(Image.new('RGB', (10, 10))); SP = _d.textlength(' ', font=FT)
 def maqueta(title, width=900):                          # posición de cada palabra con el mismo ajuste de líneas que post015
     pos, x, k = [], 0, 0
-    for w in title.split():
+    for w in title.split(' '):                          # partir solo por espacios normales: el espacio de no separación (\xa0) une «16.497 €» o «94 %»
         lw = _d.textlength(w, font=FT)
         if x > 0 and x + lw > width: x, k = 0, k + 1
         pos.append((w, 62 + int(x), 196 + k * 77)); x += lw + SP
@@ -48,7 +48,7 @@ def palabras(im, title, t, start, paso):
     for i, (w, x, y) in enumerate(CACHE.setdefault(title, maqueta(title))):
         a = (t - (start + i * paso)) / ANIM
         if a <= 0: break
-        e = 1 - (1 - min(1, a)) ** 3; dy = int(round((1 - e) * SUBE)); col = RED if w.lower().strip('.,:;¿?') in ROJAS else INK
+        e = 1 - (1 - min(1, a)) ** 3; dy = int(round((1 - e) * SUBE)); col = RED if any(x.strip('.,:;¿?…') in ROJAS for x in w.lower().split('\xa0')) else INK
         lay = Image.new('RGBA', (int(_d.textlength(w, font=FT)) + 24, 110), (0, 0, 0, 0)); ImageDraw.Draw(lay).text((0, 0), w, font=FT, fill=col + (int(255 * e),))
         im.alpha_composite(lay, (x, y + dy))
 files = sorted(glob.glob(f'{FR}/*.png'))
@@ -57,7 +57,7 @@ for i, p in enumerate(files):
     im = im.convert('RGBA'); d = ImageDraw.Draw(im)
     cur = [k for k, x in enumerate(T['textos']) if x[0] <= t < x[1]]
     if cur:
-        k = cur[-1]; t0, _, kick, title = T['textos'][k][:4]; ka = min(1, (t - t0) / 0.15); nw = len(title.split())
+        k = cur[-1]; t0, _, kick, title = T['textos'][k][:4]; ka = min(1, (t - t0) / 0.15); nw = len(title.split(' '))
         if PLAN and k < len(PLAN): start = PLAN[k]['t0']; paso = min(0.5, max(0.1, 0.9 * (PLAN[k]['t1'] - PLAN[k]['t0']) / nw))
         else: start, paso = t0 + 0.08, PAS
         d.text((64, 150), kick, font=FK, fill=RED + (int(255 * ka),)); palabras(im, title, t, start, paso)
