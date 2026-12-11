@@ -1,1 +1,1 @@
-{"engine": "python", "scene": "motor/py/nakagin_video.py", "frames": 870, "fps": 30, "data": "motor/ci/datos_v029.sh", "music": "motor/blender/music029.py", "texts": "motor/blender/textos029.json", "post": "motor/blender/post019.py", "out": "029_nakagin", "mgaudio": true, "run": 85}
+{"engine": "python", "scene": "motor/py/nakagin_en_video.py", "frames": 870, "fps": 30, "data": "motor/ci/datos_v029.sh", "music": "motor/blender/music029.py", "texts": "motor/blender/textos029_en.json", "post": "motor/blender/post019.py", "out": "029_nakagin_en", "mgaudio": true, "run": 86}
