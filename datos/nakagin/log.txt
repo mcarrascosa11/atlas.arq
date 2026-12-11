@@ -1,0 +1,4 @@
+ok 1126150 B  datos/nakagin/osm_0.json
+ok 1126150 B  datos/nakagin/osm_1.json
+ok 634 B  datos/nakagin/osm_2.json
+ok 508 B  datos/nakagin/nominatim.json
