@@ -1,0 +1,15 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4, "029 · GINZA, TOKIO · TORRE CÁPSULA NAKAGIN", "Estas 140 cápsulas se diseñaron para cambiarse cada 25 años. No se cambió ni una."],
+  [4, 8, "01 · LA IDEA", "En 1972, Kisho Kurokawa levanta en Ginza una torre que se monta por piezas."],
+  [8, 12, "02 · LA CÁPSULA", "Cada cápsula es una habitación de 2,5 × 4 metros, hecha en fábrica y sujeta con solo cuatro pernos."],
+  [12, 16, "03 · EL PLAN", "La idea era desatornillarlas y poner otras nuevas cada 25 años."],
+  [16, 20, "04 · LO QUE PASÓ", "Nunca hubo dinero para hacerlo, y las cápsulas se fueron deteriorando."],
+  [20, 24, "05 · 2022", "En 2022 empezó la demolición. La torre pensada para renovarse por piezas se derribó entera."],
+  [24, 29, "06 · EL REMATE", "Se salvaron 23 cápsulas. La del propio Kurokawa está hoy en el SFMOMA de San Francisco."]
+ ],
+ "rojas": ["140", "25", "una.", "1972,", "piezas.", "cuatro", "dinero", "2022", "entera.", "23", "SFMOMA"],
+ "portada": {"fotograma": 60, "n": "029", "t": "140 cápsulas que nunca se cambiaron", "m": ["torre cápsula nakagin · kisho kurokawa", "ginza · tokio", "1972 – 2022"]}
+}

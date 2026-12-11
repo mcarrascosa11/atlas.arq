@@ -1,0 +1,15 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4, "029 · GINZA, TOKYO · NAKAGIN CAPSULE TOWER", "These 140 capsules were designed to be replaced every 25 years. Not one ever was."],
+  [4, 8, "01 · THE IDEA", "In 1972, Kisho Kurokawa built a tower in Ginza that went together like a kit."],
+  [8, 12, "02 · THE CAPSULE", "Each capsule is a 2.5 × 4 m room, made in a factory and held on by just four bolts."],
+  [12, 16, "03 · THE PLAN", "Every 25 years they'd be unbolted and swapped for new ones."],
+  [16, 20, "04 · WHAT HAPPENED", "The money to do it never came, and the capsules slowly fell apart."],
+  [20, 24, "05 · 2022", "In 2022 demolition began. The tower designed to be renewed piece by piece came down whole."],
+  [24, 29, "06 · THE ENDING", "23 capsules were saved. Kurokawa's own is now at SFMOMA in San Francisco."]
+ ],
+ "rojas": ["140", "25", "was.", "1972,", "kit.", "four", "money", "2022", "whole.", "23", "SFMOMA"],
+ "portada": {"fotograma": 60, "n": "029", "t": "140 capsules that were never replaced", "m": ["nakagin capsule tower · kisho kurokawa", "ginza · tokyo", "1972 – 2022"]}
+}
