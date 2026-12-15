@@ -1,0 +1,9 @@
+ok 4827547 B  datos/pruitt/osm_0.json
+ok 4827547 B  datos/pruitt/osm_1.json
+ok 634 B  datos/pruitt/osm_2.json
+FALLO datos/pruitt/ohm.json: HTTP Error 403: Forbidden
+FALLO datos/pruitt/Pruitt-igoeUSGS01.jpg: HTTP Error 404: Not Found
+ok 1609465 B  datos/pruitt/Pruitt-igoeUSGS02.jpg
+FALLO datos/pruitt/Pruitt-igoeUSGS03.jpg: HTTP Error 404: Not Found
+ok 5755046 B  datos/pruitt/Pruitt-Igoe_1968March03.jpg
+ok 4816117 B  datos/pruitt/Pruitt-igoe_collapse-series.jpg
