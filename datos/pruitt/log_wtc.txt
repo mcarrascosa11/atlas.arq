@@ -1,0 +1,2 @@
+ok 15255 B  datos/pruitt/wtc_0.json
+ok 15255 B  datos/pruitt/wtc_1.json
