@@ -1,1 +1,1 @@
-video=029_nakagin_en duracion=29.000000 lufs=-14.0 md5=603d3c1e8e224f8f8ce6f9172c5a6973 fecha=2026-12-11T19:17:34Z
+video=030_pruitt_igoe duracion=29.000000 lufs=-14.0 md5=cca7fae522cd214de1e6ec782e946c25 fecha=2026-12-15T10:30:05Z
