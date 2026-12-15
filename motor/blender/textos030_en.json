@@ -1,0 +1,15 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "030 · ST. LOUIS, USA · PRUITT-IGOE", "They blew it up after just 17 years. Its architect had just built the Twin Towers."],
+  [4.5, 8.5, "01 · THE PROJECT", "1954: 33 eleven-story blocks and 2,870 public housing apartments, by Minoru Yamasaki."],
+  [8.5, 12.5, "02 · THE ELEVATOR", "The elevator only stopped every third floor, at shared galleries. For the rest, you took the stairs."],
+  [12.5, 16.5, "03 · THE DECLINE", "Upkeep money ran short and people moved out: by 1970, about two in three apartments stood empty."],
+  [16.5, 20.5, "04 · 1972", "On March 16, 1972, the first block was blown up. By 1976, none were left."],
+  [20.5, 24.5, "05 · THE MYTH", "A critic wrote that modern architecture died that year. But the building wasn't the only one to blame."],
+  [24.5, 29, "06 · THE ENDING", "And in April 1973, in New York, Yamasaki's Twin Towers opened."]
+ ],
+ "rojas": ["blew", "Twin", "33", "third", "two", "three", "none", "died", "Twin"],
+ "portada": {"fotograma": 75, "n": "030", "t": "Blown up 17 years after it opened", "m": ["pruitt-igoe · minoru yamasaki", "st. louis, usa", "1954 – 1976"]}
+}

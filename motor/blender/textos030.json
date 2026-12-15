@@ -1,0 +1,15 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "030 · SAN LUIS, EE. UU. · PRUITT-IGOE", "Lo volaron con dinamita a los 17 años. Su arquitecto acababa de hacer las Torres Gemelas."],
+  [4.5, 8.5, "01 · EL PROYECTO", "1954: 33 bloques de 11 plantas y 2.870 viviendas sociales, de Minoru Yamasaki."],
+  [8.5, 12.5, "02 · EL ASCENSOR", "El ascensor solo paraba cada tres plantas, en unas galerías comunes. Al resto se llegaba por la escalera."],
+  [12.5, 16.5, "03 · EL DECLIVE", "Faltó dinero para mantenerlo y la gente se fue marchando: en 1970 estaban vacíos unos dos de cada tres pisos."],
+  [16.5, 20.5, "04 · 1972", "El 16 de marzo de 1972 volaron el primer bloque. En 1976 ya no quedaba ninguno."],
+  [20.5, 24.5, "05 · EL MITO", "Un crítico escribió que aquel año murió la arquitectura moderna. Pero no fue solo culpa del edificio."],
+  [24.5, 29, "06 · EL REMATE", "Y en abril de 1973, en Nueva York, se inauguraban las Torres Gemelas de Yamasaki."]
+ ],
+ "rojas": ["dinamita", "Gemelas.", "33", "tres", "dos", "tres", "ninguno.", "moderna.", "Gemelas"],
+ "portada": {"fotograma": 75, "n": "030", "t": "Lo volaron con dinamita a los 17 años", "m": ["pruitt-igoe · minoru yamasaki", "san luis, ee. uu.", "1954 – 1976"]}
+}
