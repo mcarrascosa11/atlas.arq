@@ -101,7 +101,7 @@ export async function init() {
     // 3 · el declive: pasan los años y los bloques se vacían (se apagan)
     [12.5, 16.5, (u) => { show('calles', 'pi'); const k = ss(u); cam(CEN.clone().setY(8), lerp(222, 236, k), lerp(27, 31, k), lerp(265, 255, k), -130);
       const v = ss((u - 0.1) / 0.7); blkM.uniforms.uColor.value.set('#F4F2EC').lerp(new THREE.Color('#BDB6A8'), v);
-      const yr = Math.round(lerp(1957, 1970, v)), pc = Math.round(lerp(9, 65, v)); grande(540, 1330, String(yr), 1, 100, INK);
+      const [yr, pc] = u < 0.38 ? [1957, 9] : u < 0.62 ? [1960, 16] : [1970, 65]; grande(540, 1330, String(yr), 1, 100, INK);   // solo los datos de la fuente (ArchDaily): sin interpolar
       text(540, 1395, TX('PISOS VACÍOS', 'EMPTY APARTMENTS'), 'lab', 'middle', ss((u - 0.05) / 0.15)); grande(540, 1545, `${pc} %`, ss((u - 0.05) / 0.15), 140); }],
     // 4 · 1972: vuela el primero y luego todos, hasta 1976; quedan las huellas
     [16.5, 20.5, (u) => { show('calles', 'pi', 'huellas'); const k = ss(u); cam(CEN.clone().setY(6), lerp(236, 246, k), lerp(31, 35, k), lerp(255, 250, k), -110);
