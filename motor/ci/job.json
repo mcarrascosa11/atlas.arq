@@ -1,1 +1,1 @@
-{"engine": "python", "scene": "motor/py/turia_video.py", "frames": 960, "fps": 30, "data": "motor/ci/datos_v031.sh", "music": "motor/blender/music031.py", "texts": "motor/blender/textos031.json", "post": "motor/blender/post019.py", "out": "031_jardin_turia", "mgaudio": true, "run": 96}
+{"engine": "python", "scene": "motor/py/turia_video.py", "frames": 960, "fps": 30, "data": "motor/ci/datos_v031.sh", "music": "motor/blender/music031.py", "texts": "motor/blender/textos031.json", "post": "motor/blender/post019.py", "out": "031_jardin_turia", "mgaudio": true, "run": 97}

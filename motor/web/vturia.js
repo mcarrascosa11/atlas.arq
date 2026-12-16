@@ -24,10 +24,9 @@ export async function init() {
   const M = (c, o = {}) => fillMat(c, { hatch: 0, side: o.side ?? 0.93, shade: o.shade ?? 0.82, windows: 0, top: o.top ?? 1 });
   const G = {}; const grp = (n, parent = scene) => { const g = new THREE.Group(); parent.add(g); G[n] = g; return g; };
   const addL = (g, pos, mat, ro = 3) => { if (!pos.length) return null; const l = segs(pos, mat, ro); l.frustumCulled = false; g.add(l); return l; };
-  // ---- suelo de la ciudad (con el hueco del cauce), paredes y fondo del cauce
+  // ---- paredes y fondo del cauce (la calle es el propio papel: sin plano de suelo, que al triangularlo con el hueco del cauce dejaba rayas)
   let BED = D.BED.map(Z); if (area(BED) < 0) BED = BED.slice().reverse();
   grp('suelo');
-  { const A = mk(), R = 30000; slab([[-R, -R], [R, -R], [R, R], [-R, R]], [BED], 0, null, A.P, A.B, A.T, A.E, false); G.suelo.add(mesh(A, M('#F2F1EC', { top: 1 }))); }
   { const A = mk(); const n = BED.length;                                          // paredes mirando hacia dentro del cauce
     for (let i = 0; i < n; i++) { const a = BED[i], b = BED[(i + 1) % n]; const A0 = [a[0], FONDO, a[1]], B0 = [b[0], FONDO, b[1]], A1 = [a[0], 0, a[1]], B1 = [b[0], 0, b[1]];
       A.P.push(...A0, ...B1, ...A1, ...A0, ...B0, ...B1); for (let k = 0; k < 6; k++) { A.B.push(FONDO); A.T.push(0); } }
