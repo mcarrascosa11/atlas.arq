@@ -1,3 +1,8 @@
-FALLO datos/turia/osm_0.json: HTTP Error 502: Bad Gateway
-FALLO datos/turia/osm_1.json: HTTP Error 502: Bad Gateway
-ok 634 B  datos/turia/osm_2.json
+ok 3533571 B  datos/turia/base_0.json
+ok 634 B  datos/turia/base_1.json
+ok 3533570 B  datos/turia/base_2.json
+ok 634 B  datos/turia/base_3.json
+FALLO datos/turia/edif_0.json: HTTP Error 504: Gateway Timeout
+ok 634 B  datos/turia/edif_1.json
+ok 8642133 B  datos/turia/edif_2.json
+ok 634 B  datos/turia/edif_3.json
