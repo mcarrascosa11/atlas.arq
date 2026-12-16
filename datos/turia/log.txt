@@ -1,0 +1,3 @@
+FALLO datos/turia/osm_0.json: HTTP Error 502: Bad Gateway
+FALLO datos/turia/osm_1.json: HTTP Error 502: Bad Gateway
+ok 634 B  datos/turia/osm_2.json
