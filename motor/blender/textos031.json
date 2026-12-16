@@ -1,0 +1,14 @@
+{
+ "fps": 30,
+ "paso": 0.2,
+ "textos": [
+  [0, 4.5, "031 · VALENCIA · JARDÍN DEL TURIA", "¿Por qué Valencia tiene un río sin agua?"],
+  [4.5, 9.5, "01 · LA RIADA", "El 14 de octubre de 1957 el Turia se desbordó e inundó la ciudad. Murieron al menos 81 personas."],
+  [9.5, 14.5, "02 · EL PLAN SUR", "La solución fue sacar el río de la ciudad: un cauce nuevo de 12 km por el sur."],
+  [14.5, 20, "03 · LA AUTOPISTA", "¿Y el cauce viejo, vacío en mitad de Valencia? El plan era meter ahí una autopista."],
+  [20, 25.5, "04 · LOS VECINOS", "Los vecinos se opusieron con un lema: «El llit del Túria és nostre i el volem verd»."],
+  [25.5, 32, "05 · EL JARDÍN", "Lo consiguieron. En 1986 se inauguró el jardín, justo donde iba a ir la autopista."]
+ ],
+ "rojas": ["agua", "81", "12", "autopista", "verd»", "jardín"],
+ "portada": {"fotograma": 75, "n": "031", "t": "¿Por qué Valencia tiene un río sin agua?", "m": ["jardín del turia", "valencia", "1957 – 1986"]}
+}
