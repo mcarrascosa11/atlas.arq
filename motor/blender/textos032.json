@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 4.5, "032 · BARCELONA · SAGRADA FAMÍLIA", "¿Cuánto de la Sagrada\u00a0Família llegó a ver Gaudí?"],
+  [4.5, 9.5, "01 · 1926", "Terminada, solo esta torre. Gaudí murió en 1926."],
+  [9.5, 14.5, "02 · EL MODELO", "Dejó planos, maquetas de yeso y esta torre como modelo."],
+  [14.5, 19.5, "03 · 1936", "En 1936 quemaron su taller y rompieron las maquetas."],
+  [19.5, 25, "04 · 1965", "Le\u00a0Corbusier, Miró y Tàpies firmaron una carta: había que parar."],
+  [25, 30, "05 · EL ARGUMENTO", "Sin los planos de Gaudí, decían, todo serían improvisaciones."],
+  [30, 37, "06 · 2026", "No se paró. Hoy es la iglesia más alta del mundo."],
+  [37, 43, "07 · LO QUE NO VIO", "En rojo, todo lo que se construyó después de Gaudí."],
+  [43, 50, "08 · LA PREGUNTA", "¿Sigue siendo la Sagrada\u00a0Família de Gaudí?"]
+ ],
+ "rojas": ["cuánto", "torre", "1936", "parar", "improvisaciones", "alta", "rojo", "sigue"],
+ "portada": {"fotograma": 20, "n": "032", "t": "¿Cuánto de la Sagrada\u00a0Família llegó a ver Gaudí?", "m": ["sagrada família", "barcelona", "1926 – 2026"]}
+}
