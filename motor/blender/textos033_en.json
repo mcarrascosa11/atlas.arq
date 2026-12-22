@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 3.8, "033 · TAIWAN · SUN ROCK", "Can a building make twice the energy it uses?"],
+  [3.8, 9.2, "01 · THE DOUBT", "Its architects say this one does. Its owner had other numbers."],
+  [9.2, 14.2, "02 · THE SKIN", "It has three tricks. One: 2,270 solar panels all over its skin."],
+  [14.2, 20, "03 · THE SHAPE", "Two: the shape. A ramp for midday, a dome for the rest."],
+  [20, 25.4, "04 · THE USE", "Three: inside, it's mostly storage and workshop. It uses little."],
+  [25.4, 30.6, "05 · THE DEMAND", "Per square meter, it uses about a quarter of an office's energy."],
+  [30.6, 37, "06 · THE MATH", "Twice? In 2023 its owner, the power company, expected 35% more."],
+  [37, 41.5, "07 · THE SURPLUS", "By either count, there's power left over for others."],
+  [41.5, 47, "08 · THE QUESTION", "Would you cover your building like this?"]
+ ],
+ "rojas": ["twice", "owner", "2,270", "panels", "shape", "workshop", "quarter", "35%", "others", "cover"],
+ "portada": {"fotograma": 0, "n": "033", "t": "A building that makes twice what it uses?", "m": ["sun rock", "mvrdv", "taiwan · 2026"]}
+}

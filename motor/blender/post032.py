@@ -71,10 +71,11 @@ for i, p in enumerate(files):
                     d.text((64, y + int((1 - e) * 12)), ln, font=FE, fill=EN_C + (int(255 * e),)); y += 50
     (linea(d, anio(t)) if LIN else None); im.convert('RGB').save(f'/tmp/frames/{i:05d}.jpg', quality=93)
 P = T['portada']; im = Image.open(files[min(P['fotograma'], len(files) - 1)]).convert('RGB')
+LETRAS = []
 def halo(xy, txt, font, fill):
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).text(xy, txt, font=font, fill=255)
     m = m.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(8)).point(lambda v: min(255, int(v * 1.7)))
-    im.paste(Image.new('RGB', im.size, PAPER), (0, 0), m); ImageDraw.Draw(im).text(xy, txt, font=font, fill=fill)
+    im.paste(Image.new('RGB', im.size, PAPER), (0, 0), m); LETRAS.append((xy, txt, font, fill))        # las letras se dibujan al final, para que el halo de una línea no borre la de arriba
 d = ImageDraw.Draw(im); halo((48, 216), P['n'], F('sg700', 302), RED); y = 508
 for ln in wrap(d, P['t'], F('sg700', 66), 640): halo((52, y), ln, F('sg700', 66), INK); y += 62
 if P.get('t_en'):
@@ -82,4 +83,5 @@ if P.get('t_en'):
     for ln in wrap(d, P['t_en'], F('sg500', 40), 640): halo((54, y), ln, F('sg500', 40), EN_C); y += 46
 y += 38
 for ln in P['m']: halo((54, y), ln, F('sm400', 23), INK); y += 37
+for xy, txt, font, fill in LETRAS: ImageDraw.Draw(im).text(xy, txt, font=font, fill=fill)
 os.makedirs(os.path.dirname(COVER), exist_ok=True); im.save(COVER, quality=92); print('ok', len(files), 'fotogramas y portada')

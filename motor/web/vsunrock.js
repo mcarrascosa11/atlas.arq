@@ -6,6 +6,7 @@
 import { THREE, W, H, PAPER, LIGHT, viewToWorld, fillMat, lineMat, setLineOpacity, segs, geomFrom, prism, pointInRing } from './lib.js';
 import { makeInkPass } from './ink2.js';
 const $ = (id) => document.getElementById(id);
+const EN = new URLSearchParams(location.search).get('lang') === 'en', TX = (es, en) => EN ? en : es;   // ?lang=en: rótulos en inglés
 const RED = '#E2401C', INKC = '#1A1B20', D2R = Math.PI / 180;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, u) => a + (b - a) * u;
 const mk = () => ({ P: [], B: [], T: [], E: [] });
@@ -123,15 +124,15 @@ export async function init() {
     // 1 · el conflicto: según los arquitectos da para otro edificio igual; según la dueña, no tanto
     [3.8, 9.2, (u, t) => { const a = ss((u - 0.04) / 0.2); ver(gEd, gCl, gEnt); entorno(t, 0.6); PL.pon(fijo(1)); gCl.position.copy(lado); gCl.scale.y = Math.max(0.002, a); gCl.visible = a > 0.01;
       PC.pon(nivel(u < 0.56 ? ss((u - 0.14) / 0.24) : lerp(0.35, 0.98, 0.5 + 0.5 * Math.cos((u - 0.56) * 24) * (1 - 0.25 * (u - 0.56) / 0.44)))); par(ss(u / 0.26), 60, 56, u);
-      if (u < 0.55) pie(1490, '×2', 'SEGÚN SUS ARQUITECTOS', ss((u - 0.3) / 0.06)); else pie(1490, '¿×2?', 'SEGÚN SU DUEÑA', ss((u - 0.57) / 0.05), INKC); }],
+      if (u < 0.55) pie(1490, '×2', TX('SEGÚN SUS ARQUITECTOS', 'SAY ITS ARCHITECTS'), ss((u - 0.3) / 0.06)); else pie(1490, TX('¿×2?', '×2?'), TX('SEGÚN SU DUEÑA', 'SAYS ITS OWNER'), ss((u - 0.57) / 0.05), INKC); }],
     // 2 · primer truco: las 2.270 placas, puestas una a una
     [9.2, 14.2, (u, t) => { ver(gEd, gEnt, gNav); entorno(t); const q = ss(u / 0.18), r = clamp((u - 0.2) / 0.6); let n = 0;
       PL.pon(e => { const o = e.y / 33 * 0.75 + e.r * 0.25, f = clamp((r * 1.12 - o) / 0.12), s = u < 0.19 ? 1 - q : ss(f); if (u >= 0.19 && f > 0.5) n++; return { s, sube: (1 - s) * 16, rojo: u < 0.19 ? 1 : 1 - ss((r * 1.12 - o) / 0.3) }; });
-      cam(TG, lerp(56, 74, ss(u)), 20, 84, 120); const N = u < 0.19 ? 0 : r >= 0.999 ? 2270 : n; pie(1490, String(N).replace(/\B(?=(\d{3})+$)/g, N > 999 ? '.' : ''), 'PLACAS SOLARES', ss((u - 0.18) / 0.06)); }],
+      cam(TG, lerp(56, 74, ss(u)), 20, 84, 120); const N = u < 0.19 ? 0 : r >= 0.999 ? 2270 : n; pie(1490, String(N).replace(/\B(?=(\d{3})+$)/g, N > 999 ? TX('.', ',') : ''), TX('PLACAS SOLARES', 'SOLAR PANELS'), ss((u - 0.18) / 0.06)); }],
     // 3 · segundo truco: la forma. El rojo de cada placa es lo que recibe de verdad según el ángulo con el sol (equinoccio, 24° N)
     [14.2, 20, (u, t) => { ver(gEd, gEnt); entorno(t, 0.6); const h = lerp(-68, 60, clamp((u - 0.02) / 0.95)), S = dirSol(h); PL.pon(e => ({ rojo: Math.pow(Math.max(0, e.N.dot(S)), 1.6) * 1.05 }));
       ARCO.visible = true; SOL.position.copy(S).multiplyScalar(RS); cam(V(0, 20, 0), lerp(42, 20, ss(u)), lerp(19, 23, u), 116, 60);
-      const p = proj(SOL.position), n = h < -30 ? 0 : h < 30 ? 1 : 2; SV += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="36" fill="${RED}" stroke="#F2F1EC" stroke-width="8"/>`; text(clamp(p[0], 110, 970), p[1] - 58, ['MAÑANA', 'MEDIODÍA', 'TARDE'][n], 'labr', 'middle', 1); }],
+      const p = proj(SOL.position), n = h < -30 ? 0 : h < 30 ? 1 : 2; SV += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="36" fill="${RED}" stroke="#F2F1EC" stroke-width="8"/>`; text(clamp(p[0], 110, 970), p[1] - 58, TX(['MAÑANA', 'MEDIODÍA', 'TARDE'], ['MORNING', 'MIDDAY', 'AFTERNOON'])[n], 'labr', 'middle', 1); }],
     // 4 · tercer truco: lo que hay dentro (sección esquemática)
     [20, 25.4, (u, t) => { ver(gEd); const a = ss(u / 0.14); CU.visible = a < 0.5; CM.visible = !CU.visible;
       PL.pon(e => e.c.x > 0.3 || (e.k >= 100 && e.c.x > -0.6) ? { s: 1 - a, sube: a * 14, rojo: 0 } : { rojo: 0 }); cam(V(0, 15, 0), lerp(50, 82, ss(u / 0.42)), lerp(24, 7, ss(u / 0.42)), lerp(92, 70, ss(u / 0.5)), lerp(60, 40, ss(u / 0.42)));
@@ -140,18 +141,18 @@ export async function init() {
         // cajas en el almacén y puente grúa en el taller
         for (const l of D.LOC) if (l.t === 'almacen') { const us = l.r.map(q => q[0]), ys = l.r.map(q => q[1]), y0 = Math.min(...ys), u0 = Math.min(...us) + 2.4, u1 = Math.max(...us) - 1.2; for (let q = u0, i = 0; q < u1 - 1.6; q += 2.5, i++) { const h = 0.9 + 1.1 * rnd(i * 7 + y0); if (![[q, y0 + h + 0.4], [q + 1.7, y0 + h + 0.4], [q, y0 + 0.2], [q + 1.7, y0 + 0.2]].every(c => pointInRing(c, l.r))) continue; poly([[q, y0], [q + 1.7, y0], [q + 1.7, y0 + h], [q, y0 + h]], 0, '#F2F1EC', o * 0.95, `stroke="${INKC}" stroke-width="2"`); } }
         const g = -1 + 17 * (0.5 - 0.5 * Math.cos(t * 1.1)); lin([-2.4, 10.3], [22.5, 10.3], 0, '#F2F1EC', 7, o); lin([g + 2, 10.3], [g + 2, 6.2], 0, '#F2F1EC', 3, o); poly([[g, 3.4], [g + 4, 3.4], [g + 4, 6.2], [g, 6.2]], 0, '#F2F1EC', o, `stroke="${INKC}" stroke-width="2"`);
-        const eti = (p, s, op, dx, dy, cls, col) => etiqueta(p, s, op, dx, dy, cls, col); eti(V(0, 4, 26), 'ALMACÉN', al, -10, 190); eti(V(0, 2, -14), 'TALLER', ta, 10, 190); eti(V(0, 27, -20), 'OFICINAS', of, 60, -150, 'lab', INKC); } }],
+        const eti = (p, s, op, dx, dy, cls, col) => etiqueta(p, s, op, dx, dy, cls, col); eti(V(0, 4, 26), TX('ALMACÉN', 'STORAGE'), al, -10, 190); eti(V(0, 2, -14), TX('TALLER', 'WORKSHOP'), ta, 10, 190); eti(V(0, 27, -20), TX('OFICINAS', 'OFFICES'), of, 60, -150, 'lab', INKC); } }],
     // 5 · lo que gasta cada metro cuadrado al año: bloques de 50 kWh (oficina tipo en Taiwán, 200; Sun Rock, 55 previstos)
     [25.4, 30.6, (u, t) => { ver(gCol); for (const b of BLQ) { const f = ss((u + 0.03 - (b.col ? 0.03 : 0.07 * b.i)) / 0.1); b.m.visible = f > 0.01; b.m.position.y = b.y + (1 - f) * 5; } cam(V(0, 8.2, 0), lerp(24, 34, u), 18, 22.5, 40);
-      const a = proj(V(-4.6, 0, 0)), b = proj(V(4.6, 0, 0)), o1 = ss((u - 0.3) / 0.08), o2 = ss((u - 0.42) / 0.08); grande(a[0], 1510, '200', o1, 100, INKC); text(a[0], 1560, 'OFICINA', 'lab', 'middle', o1); grande(b[0], 1510, '55', o2, 100); text(b[0], 1560, 'SUN ROCK', 'labr', 'middle', o2);
-      text(540, 1608, 'kWh POR m² AL AÑO', 'labs', 'middle', o2); }],
+      const a = proj(V(-4.6, 0, 0)), b = proj(V(4.6, 0, 0)), o1 = ss((u - 0.3) / 0.08), o2 = ss((u - 0.42) / 0.08); grande(a[0], 1510, '200', o1, 100, INKC); text(a[0], 1560, TX('OFICINA', 'OFFICE'), 'lab', 'middle', o1); grande(b[0], 1510, '55', o2, 100); text(b[0], 1560, 'SUN ROCK', 'labr', 'middle', o2);
+      text(540, 1608, TX('kWh POR m² AL AÑO', 'kWh PER m² PER YEAR'), 'labs', 'middle', o2); }],
     // 6 · la respuesta: +100 % según MVRDV; +35 % según la previsión de Taipower de 2023
     [30.6, 37, (u, t) => { ver(gEd, gCl, gEnt); entorno(t, 0.6); PL.pon(fijo(1)); const b = ss((u - 0.36) / 0.22), n = lerp(1, 0.35, b); PC.pon(nivel(n >= 0.999 ? 1.1 : n)); gCl.position.copy(lado); par(1, 52, 58, u);
-      pie(1490, '+' + Math.round(n * 100) + ' %', u < 0.36 ? 'MVRDV · 2026' : b < 0.97 ? '' : 'TAIPOWER · 2023', u < 0.36 ? ss(u / 0.06) : 1, RED); }],
+      pie(1490, '+' + Math.round(n * 100) + TX(' %', '%'), u < 0.36 ? 'MVRDV · 2026' : b < 0.97 ? '' : 'TAIPOWER · 2023', u < 0.36 ? ss(u / 0.06) : 1, RED); }],
     // 7 · lo que sobra: de 250.000 a 500.000 kWh al año, entre 75 y 150 hogares españoles
     [37, 41.5, (u, t) => { ver(gEd, gCas); PL.pon(e => ola(e, 0.1 + 1.6 * clamp(u / 0.4))); const n1 = 75 * clamp((u - 0.1) / 0.26), n2 = 75 * clamp((u - 0.5) / 0.26);
       for (const c of CASAS) c.m.material = c.n < n1 ? mRojo : c.n >= 75 && c.n - 75 < n2 ? mPost : mPapel; cam(V(74, 0, 0), lerp(86, 81, u), 36, 170, 100);
-      pie(1515, u < 0.5 ? '75' : '75–150', 'HOGARES ESPAÑOLES', ss((u - 0.22) / 0.08)); }],
+      pie(1515, u < 0.5 ? '75' : '75–150', TX('HOGARES ESPAÑOLES', 'SPANISH HOMES'), ss((u - 0.22) / 0.08)); }],
     // 8 · la pregunta final, con un bloque de pisos corriente
     [41.5, 47, (u, t) => { ver(gBlq); const f = clamp((u - 0.03) / 0.46), g = clamp((u - 0.48) / 0.3); BE.pon(e => { const o = e.k / 23, s = ss((f * 1.15 - (o * 0.85 + e.r * 0.15)) / 0.1), x = g * 1.2 - o * 0.8 - e.r * 0.05; return { s, sube: (1 - s) * 5, rojo: g > 0 ? ss(x / 0.12) : 0, abre: g > 0 ? 0.6 * Math.exp(-Math.pow((x - 0.05) / 0.07, 2)) : 0 }; });
       cam(V(0, 9, 0), lerp(46, 56, ss(u / 0.8)), 18, 32, 60); }],
