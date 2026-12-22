@@ -1,0 +1,23 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 3.3, "034 · ESPACIO PÚBLICO", "Así pierde una plaza todos sus sitios gratis."],
+  [3.3, 5.5, "ARREGLO 1 DE 4", "Alguien duerme en un banco."],
+  [5.5, 8.3, "ARREGLO 1 DE 4", "Le pones un reposabrazos en medio."],
+  [8.3, 10.3, "ARREGLO 1 DE 4", "Se llama arquitectura hostil."],
+  [10.3, 12.9, "ARREGLO 2 DE 4", "Pero los chavales se quedan hasta tarde."],
+  [12.9, 15.3, "ARREGLO 2 DE 4", "Cambias los bancos por barras."],
+  [15.3, 17.4, "ARREGLO 2 DE 4", "Se llaman apoyos isquiáticos."],
+  [17.4, 19.9, "ARREGLO 3 DE 4", "Pero los árboles levantan el suelo."],
+  [19.9, 22.3, "ARREGLO 3 DE 4", "Los quitas y pavimentas."],
+  [22.3, 24.2, "ARREGLO 3 DE 4", "Se llama plaza dura."],
+  [24.2, 27.2, "ARREGLO 4 DE 4", "Pero en julio, sin sombra, no se para nadie."],
+  [27.2, 30.4, "ARREGLO 4 DE 4", "Así que la llenas de toldos y mesas."],
+  [30.4, 33.8, "ARREGLO 4 DE 4", "Se llama aprovechamiento especial."],
+  [33.8, 37.8, "RESULTADO", "Ahora hay más sitios que nunca. Gratis, ninguno."],
+  [37.8, 42.6, "RESULTADO", "Nadie decidió quitarlos. Fue arreglo a arreglo."]
+ ],
+ "rojas": ["gratis", "hostil", "isquiáticos", "dura", "aprovechamiento", "especial", "ninguno"],
+ "portada": {"fotograma": 0, "velo": 900, "n": "034", "t": "Así pierde una plaza sus sitios gratis", "m": ["espacio público", "cuatro arreglos", "50 sitios · 0 sitios"]}
+}

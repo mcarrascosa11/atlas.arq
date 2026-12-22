@@ -71,6 +71,7 @@ for i, p in enumerate(files):
                     d.text((64, y + int((1 - e) * 12)), ln, font=FE, fill=EN_C + (int(255 * e),)); y += 50
     (linea(d, anio(t)) if LIN else None); im.convert('RGB').save(f'/tmp/frames/{i:05d}.jpg', quality=93)
 P = T['portada']; im = Image.open(files[min(P['fotograma'], len(files) - 1)]).convert('RGB')
+if P.get('velo'): im.paste(Image.new('RGB', (1080, P['velo']), PAPER), (0, 0), fade(P['velo'], k=2.4))   # portada con mucho dibujo arriba: el mismo degradado de papel que llevan los títulos
 LETRAS = []
 def halo(xy, txt, font, fill):
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).text(xy, txt, font=font, fill=255)
