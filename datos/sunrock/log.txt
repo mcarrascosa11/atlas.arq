@@ -1,0 +1,6 @@
+ok 88317 B  datos/sunrock/ref_0.json
+ok 88316 B  datos/sunrock/ref_1.json
+ok 634 B  datos/sunrock/ref_2.json
+ok 6069624 B  datos/sunrock/ctx_0.json
+ok 6069623 B  datos/sunrock/ctx_1.json
+ok 634 B  datos/sunrock/ctx_2.json
