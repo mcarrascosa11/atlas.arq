@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 3.8, "033 · TAIWÁN · SUN ROCK", "¿Puede un edificio producir el doble de la energía que gasta?"],
+  [3.8, 9.2, "01 · LA DUDA", "Sus arquitectos dicen que este sí. Su dueña echaba otras cuentas."],
+  [9.2, 14.2, "02 · LA PIEL", "Tiene tres trucos. Uno: 2.270\u00a0placas solares por toda la piel."],
+  [14.2, 20, "03 · LA FORMA", "Dos: la forma. Rampa para el mediodía, cúpula para el resto."],
+  [20, 25.4, "04 · EL USO", "Tres: dentro hay sobre todo almacén y taller. Gasta poco."],
+  [25.4, 30.6, "05 · EL GASTO", "Por metro cuadrado, gasta casi cuatro veces menos que una oficina."],
+  [30.6, 37, "06 · LAS CUENTAS", "¿Y el doble? La eléctrica, su dueña, calculaba un 35\u00a0% más."],
+  [37, 41.5, "07 · LO QUE SOBRA", "Con cualquiera de las dos cuentas, le sobra luz para otros."],
+  [41.5, 47, "08 · LA PREGUNTA", "¿Cubrirías así la fachada de tu edificio?"]
+ ],
+ "rojas": ["doble", "dueña", "2.270", "placas", "forma", "taller", "cuatro", "35", "%", "sobra", "así"],
+ "portada": {"fotograma": 0, "n": "033", "t": "¿Un edificio que produce el doble de lo que gasta?", "m": ["sun rock", "mvrdv", "taiwán · 2026"]}
+}
