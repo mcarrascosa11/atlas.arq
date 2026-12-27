@@ -1,0 +1,23 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 3.3, "034 · PUBLIC SPACE", "How a square loses all its free seating."],
+  [3.3, 5.5, "FIX 1 OF 4", "Someone sleeps on a bench."],
+  [5.5, 8.3, "FIX 1 OF 4", "You put an armrest in the middle."],
+  [8.3, 10.3, "FIX 1 OF 4", "It's called hostile architecture."],
+  [10.3, 12.9, "FIX 2 OF 4", "But teenagers hang out until late."],
+  [12.9, 15.3, "FIX 2 OF 4", "You swap the benches for rails."],
+  [15.3, 17.4, "FIX 2 OF 4", "They're called leaning bars."],
+  [17.4, 19.9, "FIX 3 OF 4", "But tree roots lift the paving."],
+  [19.9, 22.3, "FIX 3 OF 4", "You cut them down and pave it all."],
+  [22.3, 24.2, "FIX 3 OF 4", "It's called hardscape."],
+  [24.2, 27.2, "FIX 4 OF 4", "But in July, with no shade, nobody stops."],
+  [27.2, 30.4, "FIX 4 OF 4", "So you let a café fill it with tables."],
+  [30.4, 33.8, "FIX 4 OF 4", "It's called an outdoor dining permit."],
+  [33.8, 37.8, "RESULT", "Now there are more seats than ever. None of them free."],
+  [37.8, 42.6, "RESULT", "Nobody decided to remove them. It happened fix by fix."]
+ ],
+ "rojas": ["free", "hostile", "leaning", "hardscape", "permit", "none"],
+ "portada": {"fotograma": 0, "velo": 900, "n": "034", "t": "How a square loses all its free seating", "m": ["public space", "four fixes", "50 seats · 0 seats"]}
+}
