@@ -1,0 +1,23 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 3.8, "035 · BARRIOS NUEVOS", "Dos calles con los mismos vecinos. ¿Por qué una está vacía?"],
+  [3.8, 6.8, "AL PRINCIPIO", "Hay portales y tiendas. Siempre pasa alguien."],
+  [6.8, 9.0, "ARREGLO 1 DE 4", "Pero los vecinos quieren piscina."],
+  [9.0, 11.4, "ARREGLO 1 DE 4", "Se la haces dentro, en el patio."],
+  [11.4, 13.6, "ARREGLO 2 DE 4", "Pero ahora se puede colar cualquiera."],
+  [13.6, 16.4, "ARREGLO 2 DE 4", "Quitas los portales y dejas una sola entrada."],
+  [16.4, 18.6, "ARREGLO 2 DE 4", "Se llama manzana fortificada."],
+  [18.6, 20.9, "ARREGLO 3 DE 4", "Pero por las tiendas ya no pasa casi nadie."],
+  [20.9, 22.9, "ARREGLO 3 DE 4", "Cierran, y tapias los locales."],
+  [22.9, 24.8, "ARREGLO 3 DE 4", "Se llama fachada ciega."],
+  [24.8, 27.2, "ARREGLO 4 DE 4", "Pero sin tiendas, a comprar se va en coche."],
+  [27.2, 30.2, "ARREGLO 4 DE 4", "Ensanchas la calle: de 15 metros a 50."],
+  [30.2, 34.2, "RESULTADO", "Los mismos pisos. Había 40 puertas. Queda 1."],
+  [34.2, 39.2, "CASO REAL · ECOBULEVAR DE VALLECAS", "En Vallecas midieron una acera de 500 metros con tres portales."]
+ ],
+ "rojas": ["vacía", "fortificada", "ciega", "1", "tres"],
+ "portada": {"fotograma": 725, "velo": 900, "n": "035", "t": "¿Por qué esta calle está vacía?", "m": ["barrios nuevos", "cuatro arreglos", "40 puertas · 1 puerta"]},
+ "fuentes": ["Caso real: R. López de Lucio, «El Ecobulevar del PAU de Vallecas, 1995-2016», ZARCH 8 (2017): bulevar de 50 m de ancho y unos 500 m de largo, manzanas de 75 x 75 m, 3 portales en el lado este (uno cada 170 m) y 6 en el oeste; 5 locales en el lado este, 3 de ellos cerrados.", "Causas según el mismo artículo: acceso único por manzana, pocos locales, plantas bajas cerradas, el centro comercial La Gavia y el ancho de la calle.", "Manzana cerrada fortificada: término de Julio Pozueta (2018), más de 3.000 m2, zonas comunes en el centro y dos accesos peatonales como máximo.", "Otro recuento: B. Ruiz-Apilánez y J. M. de Ureña (Ciudades, UVa), con trabajo de campo de 2012, habla de dos a cinco entradas cada 100 m en el mismo bulevar, sin aclarar qué cuenta como entrada."]
+}

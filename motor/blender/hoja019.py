@@ -24,7 +24,7 @@ def cartel(im, t):
     cur = [x for x in T['textos'] if x[0] <= t < x[1]]
     if cur:
         _, _, kick, title = cur[-1][:4]; d.text((64, 150), kick, font=F('sm400', 27), fill=RED); FT = F('sg700', 74); x, k = 0, 0
-        for wd in title.split():
+        for wd in title.split(' '):
             lw = d.textlength(wd, font=FT)
             if x > 0 and x + lw > 900: x, k = 0, k + 1
             d.text((62 + x, 196 + k * 77), wd, font=FT, fill=RED if wd.lower().strip('.,:;¿?…') in ROJAS else INK); x += lw + d.textlength(' ', font=FT)
