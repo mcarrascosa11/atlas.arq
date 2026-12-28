@@ -1,1 +1,1 @@
-{"engine": "python", "scene": "motor/py/calle_video.py", "frames": 1176, "fps": 30, "data": "motor/ci/datos_v035.sh", "music": "motor/blender/music035.py", "texts": "motor/blender/textos035.json", "post": "motor/blender/post032.py", "out": "035_dos_calles", "mgaudio": true, "run": 105}
+{"engine": "python", "scene": "motor/py/calle_video.py", "frames": 1176, "fps": 30, "data": "motor/ci/datos_v035.sh", "music": "motor/blender/music035.py", "texts": "motor/blender/textos035.json", "post": "motor/blender/post032.py", "out": "035_dos_calles", "mgaudio": true, "run": 106}
