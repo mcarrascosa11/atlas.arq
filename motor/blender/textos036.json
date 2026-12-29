@@ -1,0 +1,25 @@
+{
+ "fps": 30,
+ "paso": 0,
+ "textos": [
+  [0, 3.4, "036 · PARC DE LA VILLETTE, PARÍS", "Este parque son tres planos puestos uno sobre otro."],
+  [3.4, 6.2, "PLANO 1 · PUNTOS", "Cada 120 metros, un pabellón rojo."],
+  [6.2, 9.6, "PLANO 1 · PUNTOS", "Todos salen del mismo cubo de 10,80 metros."],
+  [9.6, 12.4, "PLANO 1 · PUNTOS", "Los llamó folies. Proyectó 35, hizo 26."],
+  [12.4, 15.6, "PLANO 2 · LÍNEAS", "Dos galerías rectas y un paseo que serpentea."],
+  [15.6, 18.4, "PLANO 3 · SUPERFICIES", "Las praderas: un círculo y un triángulo."],
+  [18.4, 21.8, "LOS TRES JUNTOS", "Los puso uno sobre otro, sin hacerlos encajar."],
+  [21.8, 24.2, "LOS TRES JUNTOS", "El canal parte el círculo en dos."],
+  [24.2, 27.2, "LOS TRES JUNTOS", "Y la pasarela cruza por dentro de dos pabellones."],
+  [27.2, 31.6, "BERNARD TSCHUMI · 1983", "Aquí estaba el matadero de París. Se presentaron unas 470 propuestas."]
+ ],
+ "rojas": ["tres", "rojo", "folies", "dentro"],
+ "portada": {"fotograma": 700, "velo": 900, "n": "036", "t": "Un parque hecho con tres planos", "m": ["parc de la villette · bernard tschumi", "parís, FR · 1983 – 1998", "escala XL"]},
+ "fuentes": [
+  "Plano: datos/villette/osm.json, OpenStreetMap (© colaboradores de OpenStreetMap, ODbL). La trama se ajusta por mínimos cuadrados a las 26 folies que OSM trae con su código: paso de 119,78 m (120 m en el proyecto).",
+  "Folies: 35 proyectadas y 26 construidas. En la escena están en su sitio y parten del cubo de 10,80 m, pero la forma de cada una es esquemática. Las que atraviesa la pasarela sobre el canal son la R4 y la R5.",
+  "Concurso de 1982, unas 470 propuestas: 470 (Pilkauskas, Journal of Architecture and Urbanism 30-1, 2006, y ArchDaily, «más de 470») y 472 (van der Velde, TU Delft). Tschumi, encargado del parque desde marzo de 1983.",
+  "Matadero de La Villette: 1867-1974. Parque: 55 ha. El paseo que serpentea se traza sobre los senderos actuales de OSM y es solo una parte del original, de unos 3 km.",
+  "El canal parte en dos la pradera del círculo (Prairie du Cercle) y las dos galerías cruzadas son la de la Villette y la del Ourcq, según el mismo plano."
+ ]
+}
