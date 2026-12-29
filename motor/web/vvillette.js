@@ -123,28 +123,34 @@ export async function init() {
     gCo.visible = t > B[1] + 0.3 && t < B[6] + 1.6 && !(t > B[2] && t < B[3] + 0.3);
     // puntos
     const vueP = ss((t - B[4] + 0.4) / 0.8), baja = (t0, h) => { const w = clamp((t - t0) / 1.1); return w <= 0 ? h : h * Math.pow(1 - w, 3); };
-    gPun.visible = t < B[4] + 0.4 || t > B[6]; gPun.position.y = t < B[4] + 0.4 ? 2 * sep * (1 - u1) + 1000 * vueP : baja(B[6] + 0.9, 520);
+    gPun.visible = t < B[4] + 0.4 || t >= B[6] - 1e-6; gPun.position.y = t < B[4] + 0.4 ? 2 * sep * (1 - u1) + 1000 * vueP : baja(B[6] + 0.9, 520);
     FO.forEach((f, i) => { const s = f.lam || t > B[4] ? 1 : ss((t - B[1] - 0.1 - 0.02 * i) / 0.4); f.g.visible = s > 0.01; f.g.scale.setScalar(Math.max(0.01, s)); });
     gTr.visible = t > B[1] - 0.1 && t < B[4] + 0.4;
     { const on = t > B[2] - 0.2 && t < B[3] + 0.35; gH.visible = on; if (on) H0.g.visible = false; const x = (t - B[2] - 0.9) / 0.62, n = clamp(Math.floor(x), 0, 4), f = ss((x - n) / 0.55), a = SEC[Math.min(n, 4)], b = SEC[Math.min(n + 1, 4)], en = (v, q) => v === null ? 1 : VAR[v].c(q) ? 1 : 0;
       const w = x < 0 ? 0 : f; for (const c of CE) { const s = lerp(en(a, c.q), en(b, c.q), w); c.g.visible = s > 0.02; c.g.scale.setScalar(Math.max(0.02, s)); } EX.forEach((m, i) => { if (!m) return; const s = lerp(a === i ? 1 : 0, b === i ? 1 : 0, w); m.visible = s > 0.02; m.scale.set(1, Math.max(0.02, s), 1); });
       GE.forEach(p => { p.a.g.visible = on; const q = p.f + t * p.w * 9.5 / p.r; p.a.g.position.x = H0.x + Math.cos(q) * p.r; p.a.g.position.z = H0.z + Math.sin(q) * p.r; p.a.g.rotation.y = Math.atan2(-Math.sin(q) * Math.sign(p.w), Math.cos(q) * Math.sign(p.w)); p.a.paso(t * 6.5 + p.f); }); }
     // líneas
-    const vueL = ss((t - B[5] + 0.4) / 0.8), dib = t < B[6]; gLin.visible = (t > B[4] - 0.05 && t < B[5] + 0.4) || t > B[6]; gLin.position.y = dib ? 1000 * vueL : baja(B[6] + 0.2, 300);
+    const vueL = ss((t - B[5] + 0.4) / 0.8), dib = t < B[6]; gLin.visible = (t > B[4] - 0.05 && t < B[5] + 0.4) || t >= B[6] - 1e-6; gLin.position.y = dib ? 1000 * vueL : baja(B[6] + 0.2, 300);
     LI.gal.forEach((m, i) => traza(m, dib ? ss((t - B[4] - 0.2 - 0.25 * i) / 0.8) : 1)); traza(LI.paseo[0], dib ? clamp((t - B[4] - 1.0) / 1.5) : 1); LI.circ.forEach(m => traza(m, dib ? ss((t - B[4] - 1.9) / 0.5) : 1)); LI.diag.forEach(m => traza(m, dib ? ss((t - B[4] - 1.7) / 0.5) : 1)); { const q = LI.arb.geometry, n = aGeo.B.length; q.setDrawRange(0, n * Math.floor((dib ? clamp((t - B[4] - 1.9) / 0.7) : 1) * D.arb.length)); }
     // superficies
     gSup.visible = t > B[5] - 0.05; const cr = (m, t0) => { const s = ss((t - t0) / 0.5); m.visible = s > 0.01; m.position.y = -0.95 * (1 - s); };
     cr(SU.circ, B[5] + 0.3); cr(SU.tri, B[5] + 0.9); cr(SU.ces, B[5] + 1.6); cr(SU.jar, B[5] + 1.6);
     // lo que ya había
-    const z = ss((t - B[6] - 1.5) / 0.9); gBa.visible = z > 0.005; ED.scale.y = CO.scale.y = GEO.scale.y = Math.max(0.004, z); ED.visible = CO.visible = GEO.visible = z > 0.02;
-    gPa.visible = t > B[6] + 2.0; for (const p of PE) { let d = (p.d + t * p.v) % 152; if (d < 0) d += 152; const r = ruta(PAS, d); p.a.g.visible = t > B[7] && t < B[9] + 0.6; p.a.paso(d * 4.2); p.a.g.position.set(r.x + p.e, 3.7, r.z); p.a.g.rotation.y = p.v > 0 ? r.r : r.r + Math.PI; } }
+    const z = ss((t - B[6] - 1.5) / 0.9); gBa.visible = t > B[6] + 1.5; ED.scale.y = CO.scale.y = GEO.scale.y = Math.max(0.004, z); ED.visible = CO.visible = GEO.visible = t > B[6] + 1.5;
+    gPa.visible = t > B[6] + 1.5; for (const p of PE) { let d = (p.d + t * p.v) % 152; if (d < 0) d += 152; const r = ruta(PAS, d); p.a.g.visible = t > B[7] && t < B[9] + 0.6; p.a.paso(d * 4.2); p.a.g.position.set(r.x + p.e, 3.7, r.z); p.a.g.rotation.y = p.v > 0 ? r.r : r.r + Math.PI; } }
   const CLA = [[0, 280, 150, 700, 36, 25, 800, 70], [0.9, 280, X0 * 0.93, 700, 34, 24, 800, 70], [B[1] - 0.35, 280, X0, 700, 30, 24, 790, 70], [B[1] + 0.75, 300, 0, 660, 22, 46, 400, 20], [B[2] - 0.1, 310, 0, 670, 26, 44, 385, 20], [B[2] + 0.75, H0.x, 4.6, H0.z, 32, 26, 27, 30], [B[3] - 0.1, H0.x, 4.6, H0.z, 52, 27, 28, 30], [B[3] + 1.2, 240, 0, 600, 24, 58, 860, 40], [B[4] - 0.3, 240, 0, 600, 20, 58, 850, 40],
     [B[4] + 0.7, 262, 0, 640, 18, 56, 660, 30], [B[5] - 0.2, 268, 0, 650, 12, 58, 640, 30], [B[5] + 0.6, 300, 0, 690, 12, 58, 560, 30], [B[6] - 0.1, 300, 0, 700, 18, 56, 570, 30], [B[6] + 1.6, 290, 0, 660, 26, 44, 600, 30], [B[7] - 0.2, 296, 0, 645, 28, 43, 560, 30], [B[7] + 0.7, 331, 0, 578, 16, 47, 300, 30], [B[8] - 0.15, 334, 0, 578, 22, 45, 290, 30],
     [B[8] + 0.8, 477, 2, 543, 34, 27, 116, 210], [B[9] - 0.15, 478, 2, 549, 23, 24, 100, 210], [B[9] + 1.9, 240, 0, 602, 0, 90, 900, 70], [B[10], 240, 0, 602, 0, 90, 880, 70]];
   const entre = (K, t) => { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], u = ss((t - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, k) => k === 5 ? Math.exp(lerp(Math.log(a[6]), Math.log(b[6]), u)) : lerp(a[k + 1], b[k + 1], u)); };
   const PIE = '<defs><linearGradient id="pie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F1EC" stop-opacity="0"/><stop offset="0.22" stop-color="#F2F1EC" stop-opacity="0.93"/><stop offset="1" stop-color="#F2F1EC" stop-opacity="0.97"/></linearGradient></defs>';
   const NOM = [TX('PUNTOS', 'POINTS'), TX('LÍNEAS', 'LINES'), TX('SUPERFICIES', 'SURFACES')], cota = (a, b, s, op) => { if (op < 0.01) return; const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), n = [-d[1] / l * 13, d[0] / l * 13]; SV += `<g stroke="${INKC}" stroke-width="3" opacity="${op.toFixed(2)}"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><line x1="${a[0] - n[0]}" y1="${a[1] - n[1]}" x2="${a[0] + n[0]}" y2="${a[1] + n[1]}"/><line x1="${b[0] - n[0]}" y1="${b[1] - n[1]}" x2="${b[0] + n[0]}" y2="${b[1] + n[1]}"/></g>`; const an = Math.atan2(d[1], d[0]) / D2R; SV += `<g transform="translate(${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2}) rotate(${Math.abs(an) > 90 ? an + 180 : an})" opacity="${op.toFixed(2)}"><text class="lab" style="font-size:34px" text-anchor="middle" x="0" y="${s[1]}">${s[0]}</text></g>`; };
-  window.renderAt = (t) => { t = clamp(t, 0, B[10] - 1e-4); SV = ''; estado(t); cam(...entre(CLA, t)); ink.render(scene, camera);
+  const fun = document.createElement('canvas'); fun.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0'; svg.before(fun);
+  const FUN = [[B[6] - 0.001, 0.45, [gLin, gPun], false], [B[6] + 1.5, 0.6, [gBa, gPa], true]];
+  window.renderAt = (t) => { t = clamp(t, 0, B[10] - 1e-4); SV = ''; estado(t); cam(...entre(CLA, t));
+    // lo que aparece entero de una vez (láminas que caen, ciudad) entra fundido: se dibuja antes sin ello y esa imagen se va aclarando encima
+    const F = FUN.find(f => t > f[0] && t < f[0] + f[1]); fun.style.opacity = 0;
+    if (F) { const v = F[2].map(g => g.visible); F[2].forEach(g => { g.visible = false; }); if (F[3]) gCo.visible = true; ink.render(scene, camera); const c = renderer.domElement; fun.width = c.width; fun.height = c.height; fun.getContext('2d').drawImage(c, 0, 0); fun.style.opacity = 1 - ss((t - F[0]) / F[1]); F[2].forEach((g, i) => { g.visible = v[i]; }); estado(t); }
+    ink.render(scene, camera);
     const V1 = (a, b, d = 0.3) => ss((t - a) / d) * (1 - ss((t - b + d) / d));
     { const o = 1 - ss((t - B[1] + 0.6) / 0.3), sep = lerp(70, X0, 1 - Math.pow(1 - clamp(t / 1.7), 3)), q = ss((t - 0.5) / 0.5) * o; [2, 1, 0].forEach((k, i) => { const p = proj(0, k * sep, 980); text(clamp(p[0], 60, 400), p[1] + 62, NOM[i], i ? 'lab' : 'labr', 'start', q); }); }
     { const o = V1(B[1] + 0.9, B[2] - 0.05), a = proj(PF.N6.x, 0, PF.N6.z + 14), b = proj(PF.N6.x + D.paso, 0, PF.N6.z + 14); cota(a, b, ['120 M', 44], o); }

@@ -11,7 +11,7 @@ SS = float(os.environ.get('SUPERMUESTREO', '2'))   # 2 = se dibuja a 2160x3840 y
 def reduce_(path):
     if SS <= 1: return
     from PIL import Image
-    Image.open(path).convert('RGB').resize((1080, 1920), Image.LANCZOS).save(path)
+    im = Image.open(path).convert('RGB').resize((1080, 1920), Image.LANCZOS); im.paste(im.crop((0, 1916, 1080, 1918)), (0, 1918)); im.save(path)   # la última fila sale oscura (borde del pase de tinta): se copia la de encima
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']; NAV = int(os.environ.get('NAVEGADORES', 3))
 async def trabajo(k, port):
     from playwright.async_api import async_playwright
