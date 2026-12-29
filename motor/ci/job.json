@@ -1,1 +1,1 @@
-{"engine": "python", "scene": "motor/py/villette_video.py", "frames": 948, "fps": 30, "data": "motor/ci/datos_v036.sh", "music": "motor/blender/music036.py", "texts": "motor/blender/textos036.json", "post": "motor/blender/post032.py", "out": "036_la_villette", "mgaudio": true, "run": 108}
+{"engine": "python", "scene": "motor/py/villette_video.py", "frames": 948, "fps": 30, "data": "motor/ci/datos_v036.sh", "music": "motor/blender/music036.py", "texts": "motor/blender/textos036.json", "post": "motor/blender/post032.py", "out": "036_la_villette", "mgaudio": true, "run": 109}
